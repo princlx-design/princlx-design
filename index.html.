@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShortsSpark | Content Idea Generator</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: #090d18;
+  color: #f5f7ff;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+header { text-align: center; }
+
+.logo {
+  color: #55baff;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.subtitle { color: #aab4c9; }
+
+.panel {
+  background: #141c2d;
+  padding: 24px;
+  border: 1px solid #283650;
+  border-radius: 16px;
+  margin-top: 24px;
+}
+
+label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: bold;
+}
+
+select, button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+select {
+  background: #0b1322;
+  color: white;
+  border: 1px solid #344563;
+}
+
+button {
+  background: #218cff;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 16px;
+}
+
+button:hover { background: #0872e5; }
+
+.result {
+  display: none;
+  background: #0b1322;
+  border: 1px solid #344563;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 22px;
+}
+
+.result h3 { color: #62bcff; }
+
+.result p { line-height: 1.7; }
+
+.copy {
+  background: #263752;
+}
+
+footer {
+  text-align: center;
+  color: #8794aa;
+  margin-top: 30px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">⚡ ShortsSpark</div>
+  <p class="subtitle">
+    Turn your ideas into engaging YouTube Shorts.
+  </p>
+</header>
+
+<div class="panel">
+  <h2>Generate your next video</h2>
+  <p>Choose a category and discover a new content idea.</p>
+
+  <label for="category">Content category</label>
+
+  <select id="category">
+    <option value="technology">Technology & AI</option>
+    <option value="business">Business</option>
+    <option value="knowledge">Interesting Knowledge</option>
+    <option value="motivation">Motivation</option>
+  </select>
+
+  <button onclick="generateIdea()">
+    Generate an idea ✨
+  </button>
+
+  <div class="result" id="result">
+    <h3 id="title"></h3>
+    <p><strong>Opening hook:</strong></p>
+    <p id="hook"></p>
+    <p><strong>Video structure:</strong></p>
+    <p id="script"></p>
+    <button class="copy" onclick="copyResult()">
+      Copy my video plan
+    </button>
+  </div>
+</div>
+
+<footer>
+  ShortsSpark — Created for curious creators.
+  <br>Open-source project.
+</footer>
+
+</div>
+
+<script>
+const ideas = {
+  technology: [
+    {
+      title: "How does artificial intelligence learn?",
+      hook: "How can a computer learn something without being taught every single answer?",
+      script: "1. Introduce machine learning. 2. Explain training data. 3. Show a simple example. 4. Explain why it matters."
+    },
+    {
+      title: "Where does the internet live?",
+      hook: "The internet isn't floating in the sky. So where is it?",
+      script: "1. Introduce the question. 2. Explain data centers. 3. Show underwater cables. 4. Explain how devices connect."
+    },
+    {
+      title: "Can robots understand humans?",
+      hook: "Can a machine actually understand what you're saying?",
+      script: "1. Introduce AI communication. 2. Explain language models. 3. Give an example. 4. Discuss limitations."
+    }
+  ],
+
+  business: [
+    {
+      title: "How do companies make money?",
+      hook: "A popular company can have millions of customers. But how does it earn money?",
+      script: "1. Explain products. 2. Explain services. 3. Introduce revenue. 4. Explain profit."
+    },
+    {
+      title: "Why do startups fail?",
+      hook: "Having a great business idea doesn't guarantee success.",
+      script: "1. Introduce startups. 2. Explain customer needs. 3. Discuss common mistakes. 4. Share a lesson."
+    },
+    {
+      title: "How does an online store work?",
+      hook: "What happens after you click Buy Now?",
+      script: "1. Explain the order. 2. Explain payment processing. 3. Explain fulfillment. 4. Explain delivery."
+    }
+  ],
+
+  knowledge: [
+    {
+      title: "Why is the sky blue?",
+      hook: "Have you ever wondered why the sky isn't purple or green?",
+      script: "1. Introduce sunlight. 2. Explain light scattering. 3. Explain blue light. 4. Summarize."
+    },
+    {
+      title: "How does GPS find you?",
+      hook: "How does your phone know exactly where you are?",
+      script: "1. Introduce GPS. 2. Explain satellites. 3. Explain distance calculations. 4. Show an example."
+    },
+    {
+      title: "Why do we dream?",
+      hook: "Your brain does something fascinating while you sleep.",
+      script: "1. Introduce dreaming. 2. Explain sleep stages. 3. Discuss scientific theories. 4. Summarize."
+    }
+  ],
+
+  motivation: [
+    {
+      title: "Why consistency matters",
+      hook: "What if small improvements could change your future?",
+      script: "1. Explain consistency. 2. Give a daily example. 3. Discuss patience. 4. End with an action."
+    },
+    {
+      title: "Why learning new skills matters",
+      hook: "One skill you learn today could open a new opportunity tomorrow.",
+      script: "1. Introduce learning. 2. Explain skill development. 3. Give examples. 4. Encourage action."
+    },
+    {
+      title: "The power of starting small",
+      hook: "You don't need to have everything figured out to begin.",
+      script: "1. Introduce the problem. 2. Explain small steps. 3. Give an example. 4. End with encouragement."
+    }
+  ]
+};
+
+let currentIdea = null;
+
+function generateIdea() {
+  const category =
+    document.getElementById("category").value;
+
+  const list = ideas[category];
+
+  currentIdea =
+    list[Math.floor(Math.random() * list.length)];
+
+  document.getElementById("title").textContent =
+    currentIdea.title;
+
+  document.getElementById("hook").textContent =
+    currentIdea.hook;
+
+  document.getElementById("script").textContent =
+    currentIdea.script;
+
+  document.getElementById("result").style.display =
+    "block";
+}
+
+function copyResult() {
+  if (!currentIdea) return;
+
+  const text =
+    currentIdea.title + "\n\n" +
+    "Opening hook: " + currentIdea.hook + "\n\n" +
+    "Video structure: " + currentIdea.script;
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert("Video plan copied!"))
+    .catch(() => alert("Copy unavailable. Select and copy the text manually."));
+}
+</script>
+</body>
+</html>
